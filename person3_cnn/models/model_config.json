@@ -1,0 +1,13 @@
+{
+  "model_name": "LucentCNN",
+  "version": "1.0.0",
+  "in_channels": 3,
+  "num_classes": 2,
+  "block_channels": [32, 64, 128, 256, 512],
+  "kernel_size": 3,
+  "dropout_rate": 0.4,
+  "input_shape": [224, 224],
+  "activation": "SiLU",
+  "use_residual": true,
+  "weight_init": "kaiming_normal"
+}

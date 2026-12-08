@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Lucent.AI Benchmark Report</title>
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e2e8f0;margin:0;padding:40px;}
+  h1{color:#22d3ee;margin:0;} h2{color:#38bdf8;border-bottom:1px solid #1e293b;padding-bottom:6px;margin-top:34px;}
+  h3{color:#94a3b8;margin:18px 0 8px;}
+  .sub{color:#7c8aa5;margin:4px 0 24px;}
+  table{border-collapse:collapse;width:100%;margin-bottom:14px;font-size:14px;}
+  th,td{border:1px solid #1e293b;padding:8px 10px;text-align:center;}
+  th{background:#0f1729;color:#cbd5e1;} td:first-child,th:first-child{text-align:left;}
+  tr.lucent td{background:#22d3ee12;}
+  .meta{display:flex;gap:24px;flex-wrap:wrap;background:#0f1729;border:1px solid #1e293b;border-radius:10px;padding:16px 20px;}
+  .meta div span{display:block;color:#7c8aa5;font-size:12px;text-transform:uppercase;letter-spacing:.08em;}
+  .note{color:#7c8aa5;font-size:12px;margin-top:30px;}
+  code{color:#34d399;}
+</style></head><body>
+<h1>LUCENT.AI — Benchmark Report</h1>
+<p class="sub">Lucent multi-signal fusion vs single-model baseline · 2026-09-12 10:43 UTC</p>
+<p class="note" style="color:#34d399;font-weight:bold;">CORRECTED -- superseded reports/OLD_DATASET_benchmark_results.json (invalid, corrupted dataset)</p>
+<div class="meta">
+  <div><span>Samples</span>500 (real 250 / fake 250)</div>
+  <div><span>Visual model</span><code>C:\CORE\Hack\PES\LUCIENT_AI\Lucent-main [backend]\Lucent-main\backend\models\xception_ffpp_corrected</code></div>
+  <div><span>Baseline model</span><code>C:\CORE\Hack\PES\LUCIENT_AI\Lucent-main [backend]\Lucent-main\backend\models\xception_ffpp_corrected</code></div>
+  <div><span>Fusion relative contribution</span>V 0.998 · F 0.002 · P 0.0</div>
+  <div><span>Lucent threshold P(fake)</span>0.515</div>
+  <div><span>Baseline threshold P(fake)</span>0.375</div>
+  <div><span>Runtime</span>66.2s</div>
+</div>
+<h2>Metrics by condition</h2>
+<h3>Clean</h3>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th><th>Accuracy</th><th>N</th></tr></thead>
+            <tbody><tr class="lucent"><td>Lucent (fusion)</td>
+                <td>0.826</td><td>0.988</td>
+                <td><b>0.900</b></td><td><b>0.985</b></td>
+                <td>0.890</td><td>500</td></tr><tr class=""><td>Baseline (single model)</td>
+                <td>0.818</td><td>0.988</td>
+                <td><b>0.895</b></td><td><b>0.989</b></td>
+                <td>0.884</td><td>500</td></tr></tbody></table><h3>Compression</h3>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th><th>Accuracy</th><th>N</th></tr></thead>
+            <tbody><tr class="lucent"><td>Lucent (fusion)</td>
+                <td>0.809</td><td>0.964</td>
+                <td><b>0.880</b></td><td><b>0.961</b></td>
+                <td>0.868</td><td>500</td></tr><tr class=""><td>Baseline (single model)</td>
+                <td>0.803</td><td>0.964</td>
+                <td><b>0.876</b></td><td><b>0.964</b></td>
+                <td>0.864</td><td>500</td></tr></tbody></table><h3>Resize</h3>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th><th>Accuracy</th><th>N</th></tr></thead>
+            <tbody><tr class="lucent"><td>Lucent (fusion)</td>
+                <td>0.671</td><td>0.996</td>
+                <td><b>0.802</b></td><td><b>0.895</b></td>
+                <td>0.754</td><td>500</td></tr><tr class=""><td>Baseline (single model)</td>
+                <td>0.666</td><td>0.996</td>
+                <td><b>0.798</b></td><td><b>0.958</b></td>
+                <td>0.748</td><td>500</td></tr></tbody></table><h3>Noise</h3>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th><th>Accuracy</th><th>N</th></tr></thead>
+            <tbody><tr class="lucent"><td>Lucent (fusion)</td>
+                <td>0.756</td><td>0.968</td>
+                <td><b>0.849</b></td><td><b>0.954</b></td>
+                <td>0.828</td><td>500</td></tr><tr class=""><td>Baseline (single model)</td>
+                <td>0.741</td><td>0.972</td>
+                <td><b>0.841</b></td><td><b>0.963</b></td>
+                <td>0.816</td><td>500</td></tr></tbody></table>
+<h2>Robustness — Δ vs clean (F1 / AUROC)</h2><h3>Lucent (fusion)</h3><table><thead><tr><th>Condition</th>
+                <th>ΔF1</th><th>ΔAUROC</th></tr></thead><tbody><tr><td>compression</td><td>-0.020</td><td>-0.023</td></tr><tr><td>resize</td><td>-0.098</td><td>-0.090</td></tr><tr><td>noise</td><td>-0.051</td><td>-0.030</td></tr></tbody></table><h3>Baseline (single model)</h3><table><thead><tr><th>Condition</th>
+                <th>ΔF1</th><th>ΔAUROC</th></tr></thead><tbody><tr><td>compression</td><td>-0.018</td><td>-0.025</td></tr><tr><td>resize</td><td>-0.097</td><td>-0.030</td></tr><tr><td>noise</td><td>-0.054</td><td>-0.026</td></tr></tbody></table>
+<h2>Ablation study (validation set)</h2>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th></tr></thead><tbody><tr><td>Visual only</td><td>0.962</td>
+                <td>0.970</td><td><b>0.966</b></td>
+                <td><b>0.975</b></td></tr><tr><td>Visual + FFT</td><td>0.962</td>
+                <td>0.970</td><td><b>0.966</b></td>
+                <td><b>0.970</b></td></tr><tr><td>Visual + FFT + Provenance</td><td>0.962</td>
+                <td>0.970</td><td><b>0.966</b></td>
+                <td><b>0.970</b></td></tr></tbody></table>
+            <p class="note">Each row is its own logistic-regression fit (standardized features) on the SAME validation samples, so rows are directly comparable. Adding FFT/Provenance to Visual does not improve -- and marginally reduces -- AUROC on this benchmark (see Limitations).</p><h2>Ablation study (held-out test set, models FROZEN from validation)</h2>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th></tr></thead><tbody><tr><td>Visual only</td><td>0.829</td>
+                <td>0.988</td><td><b>0.901</b></td>
+                <td><b>0.989</b></td></tr><tr><td>Visual + FFT</td><td>0.826</td>
+                <td>0.988</td><td><b>0.900</b></td>
+                <td><b>0.985</b></td></tr><tr><td>Visual + FFT + Provenance</td><td>0.826</td>
+                <td>0.988</td><td><b>0.900</b></td>
+                <td><b>0.985</b></td></tr></tbody></table>
+            <p class="note">Same three configurations as above, but the scaler/coefficients/threshold were fit ONLY on validation data and applied unchanged here -- a pure generalization check, no fitting or threshold selection against test data.</p>
+<h2>Methodology &amp; limitations</h2>
+            <p class="note"><b>Dataset:</b> FaceForensics++ C23, identity-safe split by source id (train 000-719, val 720-859, test 860-999). Split preserved unchanged from the original design.</p>
+            <p class="note"><b>Data bug found &amp; fixed:</b> CONFIRMED DATA BUG (training/preprocess_ffpp.py, process_single_video), now FIXED: output crop filenames were built from the video stem only ('{stem}_f{idx}.jpg') and written to one shared per-split 'fake' folder for all 5 manipulation methods. Because FaceForensics++ manipulated videos reuse the SAME filename across manipulation-type folders (e.g. '000_003.mp4' exists under Deepfakes/, Face2Face/, FaceSwap/, NeuralTextures/, FaceShifter/), each manipulation type's crops silently overwrote the previous one on disk -- verified: the old dataset had 5x more manifest rows than physical files (test: 5600 rows vs 1120 files). FIX: output_stem() now prefixes every crop with its manipulation type ('Deepfakes__000_003_f00.jpg'), guaranteeing uniqueness, and validate_no_collisions() runs a pre-flight check (predicting every output path before touching disk) plus a fail-loud RuntimeError if any write would still overwrite an existing file. The corrected dataset was re-extracted from the original 6,000 source videos and verified (see integrity_reports below) to have a 1.0 manifest-row-to-physical-file ratio and all 5 manipulation types physically and equally represented in every split.</p>
+            <p class="note"><b>Second bug found &amp; fixed (provenance leakage):</b> A SECOND bug was introduced by the above fix and caught before it could bias any reported number: embedding manipulation-type names into crop filenames means two of the five type names literally match lucent/provenance.py's suspicious-filename-token list ('Deepfakes' contains 'deepfake', 'FaceSwap' contains 'swap'), which would leak the ground-truth label into the provenance score for those two classes if provenance analyzed the crop filename directly (confirmed empirically: those two types scored a flat 82.0 vs. 54.0 for everything else). FIX: training/extract_signals.py now looks up each crop's ORIGINAL source video (via all_manifest.csv's video_path column) and analyzes the original video's filename and real technical metadata (fps/resolution/codec/duration via lucent/frames.py probe_video) instead of the internal crop bookkeeping filename -- matching the recommended product architecture where provenance inspects original media before normalization. After this fix, provenance is a flat, honest, uninformative 30.0 (baseline/no-indicators) for every sample, in every manipulation category, on both validation and test.</p>
+            <p class="note"><b>Old vs. new checkpoint:</b> The OLD Xception checkpoint (models/xception_ffpp/) was trained on the corrupted dataset and reported val F1=0.9915/AUROC=0.9973 -- these numbers are INVALID as a measure of true generalization, because ~4/5 of the intended fake manipulation diversity never physically existed during that training run (effectively one manipulation variant, oversampled, per source pair). The NEW checkpoint (models/xception_ffpp_corrected/) was trained from scratch on the corrected, fully diverse dataset and achieves a lower but honest val F1=0.9652/AUROC=0.9751 (best epoch 4/5). The lower number reflects a harder, more representative task, not a regression.</p>
+            <p class="note"><b>Frame vs. video level:</b> All calibration, ablation, and benchmark numbers are FRAME-level (independent face-crop images), not video-level. lucent/pipeline.py already aggregates per-frame scores when processing a real video (mean/percentile blend in visual_ai.py and fft_analysis.py), so video-level use is supported structurally, but no video-level metric is reported here.</p>
+            <p class="note"><b>Class imbalance:</b> manifest_val.csv/manifest_test.csv are ~83% fake / 17% real by construction (5 manipulation types per real video). F1 at a fixed threshold is inflated on this base rate -- e.g. always predicting 'fake' yields precision=0.833, recall=1.0, F1=0.909 -- which is why Provenance scores 'F1~0.91' despite AUROC of exactly 0.50 (chance). AUROC is the honest per-signal comparison metric. The final held-out benchmark below uses a class-balanced 500-sample subset (250/250) specifically to avoid this distortion.</p>
+<p class="note">AUROC is threshold-independent; F1/precision/recall use the decision threshold above.
+A dash (—) means the metric was undefined (e.g. only one class present, or AUROC needs both classes).
+Prediction errors: {"lucent": 0, "baseline": 0}.
+This benchmark reports observed metrics only — no claim of superiority is made a priori.</p>
+</body></html>

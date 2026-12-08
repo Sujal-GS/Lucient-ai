@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Lucent.AI Benchmark Report</title>
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e2e8f0;margin:0;padding:40px;}
+  h1{color:#22d3ee;margin:0;} h2{color:#38bdf8;border-bottom:1px solid #1e293b;padding-bottom:6px;margin-top:34px;}
+  h3{color:#94a3b8;margin:18px 0 8px;}
+  .sub{color:#7c8aa5;margin:4px 0 24px;}
+  table{border-collapse:collapse;width:100%;margin-bottom:14px;font-size:14px;}
+  th,td{border:1px solid #1e293b;padding:8px 10px;text-align:center;}
+  th{background:#0f1729;color:#cbd5e1;} td:first-child,th:first-child{text-align:left;}
+  tr.lucent td{background:#22d3ee12;}
+  .meta{display:flex;gap:24px;flex-wrap:wrap;background:#0f1729;border:1px solid #1e293b;border-radius:10px;padding:16px 20px;}
+  .meta div span{display:block;color:#7c8aa5;font-size:12px;text-transform:uppercase;letter-spacing:.08em;}
+  .note{color:#7c8aa5;font-size:12px;margin-top:30px;}
+  code{color:#34d399;}
+</style></head><body>
+<h1>LUCENT.AI — Benchmark Report</h1>
+<p class="sub">Lucent multi-signal fusion vs single-model baseline · 2026-09-12 09:32 UTC</p>
+<div class="meta">
+  <div><span>Samples</span>500 (real 250 / fake 250)</div>
+  <div><span>Visual model</span><code>C:\CORE\Hack\PES\LUCIENT_AI\Lucent-main [backend]\Lucent-main\backend\models\xception_ffpp</code></div>
+  <div><span>Baseline model</span><code>C:\CORE\Hack\PES\LUCIENT_AI\Lucent-main [backend]\Lucent-main\backend\models\xception_ffpp</code></div>
+  <div><span>Fusion relative contribution</span>V 0.999 · F 0.001 · P 0.0</div>
+  <div><span>Lucent threshold P(fake)</span>0.8</div>
+  <div><span>Baseline threshold P(fake)</span>0.5</div>
+  <div><span>Runtime</span>64.3s</div>
+</div>
+<h2>Metrics by condition</h2>
+<h3>Clean</h3>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th><th>Accuracy</th><th>N</th></tr></thead>
+            <tbody><tr class="lucent"><td>Lucent (fusion)</td>
+                <td>0.992</td><td>0.984</td>
+                <td><b>0.988</b></td><td><b>0.998</b></td>
+                <td>0.988</td><td>500</td></tr><tr class=""><td>Baseline (single model)</td>
+                <td>0.988</td><td>0.988</td>
+                <td><b>0.988</b></td><td><b>0.998</b></td>
+                <td>0.988</td><td>500</td></tr></tbody></table><h3>Compression</h3>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th><th>Accuracy</th><th>N</th></tr></thead>
+            <tbody><tr class="lucent"><td>Lucent (fusion)</td>
+                <td>0.920</td><td>0.964</td>
+                <td><b>0.941</b></td><td><b>0.990</b></td>
+                <td>0.940</td><td>500</td></tr><tr class=""><td>Baseline (single model)</td>
+                <td>0.920</td><td>0.964</td>
+                <td><b>0.941</b></td><td><b>0.991</b></td>
+                <td>0.940</td><td>500</td></tr></tbody></table><h3>Resize</h3>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th><th>Accuracy</th><th>N</th></tr></thead>
+            <tbody><tr class="lucent"><td>Lucent (fusion)</td>
+                <td>0.932</td><td>0.992</td>
+                <td><b>0.961</b></td><td><b>0.996</b></td>
+                <td>0.960</td><td>500</td></tr><tr class=""><td>Baseline (single model)</td>
+                <td>0.929</td><td>0.992</td>
+                <td><b>0.959</b></td><td><b>0.996</b></td>
+                <td>0.958</td><td>500</td></tr></tbody></table><h3>Noise</h3>
+            <table><thead><tr><th>System</th><th>Precision</th><th>Recall</th>
+            <th>F1</th><th>AUROC</th><th>Accuracy</th><th>N</th></tr></thead>
+            <tbody><tr class="lucent"><td>Lucent (fusion)</td>
+                <td>0.840</td><td>0.988</td>
+                <td><b>0.908</b></td><td><b>0.980</b></td>
+                <td>0.900</td><td>500</td></tr><tr class=""><td>Baseline (single model)</td>
+                <td>0.821</td><td>0.988</td>
+                <td><b>0.897</b></td><td><b>0.981</b></td>
+                <td>0.886</td><td>500</td></tr></tbody></table>
+<h2>Robustness — Δ vs clean (F1 / AUROC)</h2><h3>Lucent (fusion)</h3><table><thead><tr><th>Condition</th>
+                <th>ΔF1</th><th>ΔAUROC</th></tr></thead><tbody><tr><td>compression</td><td>-0.047</td><td>-0.007</td></tr><tr><td>resize</td><td>-0.027</td><td>-0.001</td></tr><tr><td>noise</td><td>-0.080</td><td>-0.018</td></tr></tbody></table><h3>Baseline (single model)</h3><table><thead><tr><th>Condition</th>
+                <th>ΔF1</th><th>ΔAUROC</th></tr></thead><tbody><tr><td>compression</td><td>-0.047</td><td>-0.008</td></tr><tr><td>resize</td><td>-0.029</td><td>-0.002</td></tr><tr><td>noise</td><td>-0.091</td><td>-0.017</td></tr></tbody></table>
+<p class="note">AUROC is threshold-independent; F1/precision/recall use the decision threshold above.
+A dash (—) means the metric was undefined (e.g. only one class present, or AUROC needs both classes).
+Prediction errors: {"lucent": 0, "baseline": 0}.
+This benchmark reports observed metrics only — no claim of superiority is made a priori.</p>
+</body></html>

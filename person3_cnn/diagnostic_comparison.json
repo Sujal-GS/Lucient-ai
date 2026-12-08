@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Genuine FF++ (Real)",
+    "ground_truth": "REAL",
+    "visual_xception_score": 0.7,
+    "visual_xception_pred": "REAL",
+    "scratch_cnn_score": 87.1,
+    "scratch_cnn_pred": "FAKE",
+    "signal_agreement": "DISAGREE",
+    "fft_score": 47.0,
+    "provenance_score": 54.0,
+    "fused_final_score": 9.45,
+    "risk_tier": "LOW",
+    "risk_label": "LOW RISK",
+    "evidence_signals": [
+      "Visual AI",
+      "Lucent CNN",
+      "FFT",
+      "Provenance",
+      "Multimodal Analysis"
+    ]
+  },
+  {
+    "name": "Manipulated FF++ (Deepfakes)",
+    "ground_truth": "FAKE",
+    "visual_xception_score": 99.9,
+    "visual_xception_pred": "FAKE",
+    "scratch_cnn_score": 79.4,
+    "scratch_cnn_pred": "FAKE",
+    "signal_agreement": "AGREE",
+    "fft_score": 47.5,
+    "provenance_score": 82.0,
+    "fused_final_score": 97.47,
+    "risk_tier": "CRITICAL",
+    "risk_label": "CRITICAL RISK",
+    "evidence_signals": [
+      "Visual AI",
+      "Lucent CNN",
+      "FFT",
+      "Provenance",
+      "Multimodal Analysis"
+    ]
+  },
+  {
+    "name": "Manipulated FF++ (Face2Face)",
+    "ground_truth": "FAKE",
+    "visual_xception_score": 100.0,
+    "visual_xception_pred": "FAKE",
+    "scratch_cnn_score": 59.2,
+    "scratch_cnn_pred": "FAKE",
+    "signal_agreement": "AGREE",
+    "fft_score": 47.3,
+    "provenance_score": 54.0,
+    "fused_final_score": 97.49,
+    "risk_tier": "CRITICAL",
+    "risk_label": "CRITICAL RISK",
+    "evidence_signals": [
+      "Visual AI",
+      "Lucent CNN",
+      "FFT",
+      "Provenance",
+      "Multimodal Analysis"
+    ]
+  },
+  {
+    "name": "Manipulated FF++ (FaceSwap)",
+    "ground_truth": "FAKE",
+    "visual_xception_score": 100.0,
+    "visual_xception_pred": "FAKE",
+    "scratch_cnn_score": 98.3,
+    "scratch_cnn_pred": "FAKE",
+    "signal_agreement": "AGREE",
+    "fft_score": 47.0,
+    "provenance_score": 82.0,
+    "fused_final_score": 97.5,
+    "risk_tier": "CRITICAL",
+    "risk_label": "CRITICAL RISK",
+    "evidence_signals": [
+      "Visual AI",
+      "Lucent CNN",
+      "FFT",
+      "Provenance",
+      "Multimodal Analysis"
+    ]
+  },
+  {
+    "name": "Manipulated FF++ (NeuralTextures)",
+    "ground_truth": "FAKE",
+    "visual_xception_score": 100.0,
+    "visual_xception_pred": "FAKE",
+    "scratch_cnn_score": 99.6,
+    "scratch_cnn_pred": "FAKE",
+    "signal_agreement": "AGREE",
+    "fft_score": 45.5,
+    "provenance_score": 54.0,
+    "fused_final_score": 97.53,
+    "risk_tier": "CRITICAL",
+    "risk_label": "CRITICAL RISK",
+    "evidence_signals": [
+      "Visual AI",
+      "Lucent CNN",
+      "FFT",
+      "Provenance",
+      "Multimodal Analysis"
+    ]
+  }
+]

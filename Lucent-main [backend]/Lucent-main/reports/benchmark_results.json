@@ -1,0 +1,189 @@
+{
+  "dataset": {
+    "source": "/app/sample_data",
+    "n_samples": 8,
+    "n_real": 4,
+    "n_fake": 4
+  },
+  "config": {
+    "visual_model_id": "dima806/deepfake_vs_real_image_detection",
+    "baseline_model_id": "dima806/deepfake_vs_real_image_detection",
+    "fusion_weights": {
+      "visual": 0.4,
+      "fft": 0.35,
+      "provenance": 0.25
+    },
+    "classify_threshold": 0.5,
+    "conditions": [
+      "clean",
+      "compression",
+      "resize",
+      "noise"
+    ]
+  },
+  "results": {
+    "clean": {
+      "lucent": {
+        "n": 8,
+        "threshold": 0.5,
+        "precision": 0.5714,
+        "recall": 1.0,
+        "f1": 0.7273,
+        "auroc": 1.0,
+        "accuracy": 0.625,
+        "confusion": {
+          "tn": 1,
+          "fp": 3,
+          "fn": 0,
+          "tp": 4
+        }
+      },
+      "baseline": {
+        "n": 8,
+        "threshold": 0.5,
+        "precision": 0.5714,
+        "recall": 1.0,
+        "f1": 0.7273,
+        "auroc": 1.0,
+        "accuracy": 0.625,
+        "confusion": {
+          "tn": 1,
+          "fp": 3,
+          "fn": 0,
+          "tp": 4
+        }
+      }
+    },
+    "compression": {
+      "lucent": {
+        "n": 8,
+        "threshold": 0.5,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "auroc": 1.0,
+        "accuracy": 0.75,
+        "confusion": {
+          "tn": 2,
+          "fp": 2,
+          "fn": 0,
+          "tp": 4
+        }
+      },
+      "baseline": {
+        "n": 8,
+        "threshold": 0.5,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "auroc": 1.0,
+        "accuracy": 0.75,
+        "confusion": {
+          "tn": 2,
+          "fp": 2,
+          "fn": 0,
+          "tp": 4
+        }
+      }
+    },
+    "resize": {
+      "lucent": {
+        "n": 8,
+        "threshold": 0.5,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "auroc": 1.0,
+        "accuracy": 0.75,
+        "confusion": {
+          "tn": 2,
+          "fp": 2,
+          "fn": 0,
+          "tp": 4
+        }
+      },
+      "baseline": {
+        "n": 8,
+        "threshold": 0.5,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "auroc": 1.0,
+        "accuracy": 0.75,
+        "confusion": {
+          "tn": 2,
+          "fp": 2,
+          "fn": 0,
+          "tp": 4
+        }
+      }
+    },
+    "noise": {
+      "lucent": {
+        "n": 8,
+        "threshold": 0.5,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "auroc": 1.0,
+        "accuracy": 0.75,
+        "confusion": {
+          "tn": 2,
+          "fp": 2,
+          "fn": 0,
+          "tp": 4
+        }
+      },
+      "baseline": {
+        "n": 8,
+        "threshold": 0.5,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "auroc": 1.0,
+        "accuracy": 0.75,
+        "confusion": {
+          "tn": 2,
+          "fp": 2,
+          "fn": 0,
+          "tp": 4
+        }
+      }
+    }
+  },
+  "robustness": {
+    "lucent": {
+      "compression": {
+        "f1_delta": 0.0727,
+        "auroc_delta": 0.0
+      },
+      "resize": {
+        "f1_delta": 0.0727,
+        "auroc_delta": 0.0
+      },
+      "noise": {
+        "f1_delta": 0.0727,
+        "auroc_delta": 0.0
+      }
+    },
+    "baseline": {
+      "compression": {
+        "f1_delta": 0.0727,
+        "auroc_delta": 0.0
+      },
+      "resize": {
+        "f1_delta": 0.0727,
+        "auroc_delta": 0.0
+      },
+      "noise": {
+        "f1_delta": 0.0727,
+        "auroc_delta": 0.0
+      }
+    }
+  },
+  "prediction_errors": {
+    "lucent": 0,
+    "baseline": 0
+  },
+  "duration_seconds": 133.3
+}

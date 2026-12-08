@@ -1,0 +1,30 @@
+{
+  "feature_cols": [
+    "visual_score",
+    "fft_score",
+    "provenance_score"
+  ],
+  "scaler_mean": [
+    83.09288947260613,
+    46.86839285714285,
+    30.0
+  ],
+  "scaler_scale": [
+    34.736829297619515,
+    3.9460827970154604,
+    1.0
+  ],
+  "coef": [
+    2.071957715130123,
+    -0.04027542087595475,
+    0.0
+  ],
+  "intercept": 2.6554200584966385,
+  "threshold_0_100": 51.5,
+  "baseline_threshold_0_100": 37.5,
+  "relative_contribution": {
+    "visual_score": 0.9977966815372584,
+    "fft_score": 0.0022033184627416377,
+    "provenance_score": 0.0
+  }
+}

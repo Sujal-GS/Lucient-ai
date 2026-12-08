@@ -1,0 +1,1428 @@
+{
+  "report_title": "Xception vs Scratch-Trained LucentCNN Diagnostic & Complementarity Report",
+  "timestamp": "2026-09-12T22:31:25Z",
+  "dataset_summary": {
+    "dataset_name": "FaceForensics++ (C23 Corrected)",
+    "total_frames_evaluated": 6720,
+    "total_videos_evaluated": 840,
+    "real_videos": 140,
+    "fake_videos": 700,
+    "ratio_real_to_fake": "1:5",
+    "manipulations_evaluated": [
+      "Deepfakes",
+      "Face2Face",
+      "FaceShifter",
+      "FaceSwap",
+      "NeuralTextures",
+      "original"
+    ],
+    "leakage_audit_passed": true
+  },
+  "models_evaluated": {
+    "xception": {
+      "checkpoint": "C:\\CORE\\Hack\\PES\\LUCIENT_AI\\Lucent-main [backend]\\Lucent-main\\backend\\models\\xception_ffpp_corrected",
+      "parameters": 20811050,
+      "input_resolution": "299x299 RGB",
+      "normalization": "mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5]"
+    },
+    "lucent_cnn": {
+      "checkpoint": "C:\\CORE\\Hack\\PES\\LUCIENT_AI\\person3_cnn\\models\\best_lucent_cnn.pt",
+      "parameters": 4891394,
+      "checkpoint_epoch": 11,
+      "input_resolution": "224x224 RGB",
+      "normalization": "mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]",
+      "initialization": "100% scratch initialization (Kaiming He Normal)"
+    }
+  },
+  "frame_level_results": {
+    "xception": {
+      "n_samples": 6720,
+      "n_real": 1120,
+      "n_fake": 5600,
+      "accuracy": 0.9554,
+      "accuracy_pct": 95.54,
+      "auroc": 0.9843,
+      "pr_auc": 0.9968,
+      "macro_f1": 0.9186,
+      "weighted_f1": 0.9551,
+      "real_class_0": {
+        "precision": 0.8782,
+        "recall": 0.85,
+        "f1": 0.8639,
+        "support": 1120
+      },
+      "fake_class_1": {
+        "precision": 0.9702,
+        "recall": 0.9764,
+        "f1": 0.9733,
+        "support": 5600
+      },
+      "error_rates": {
+        "real_false_positive_rate": 0.15,
+        "fake_false_negative_rate": 0.0236
+      },
+      "confusion_matrix": {
+        "tn": 952,
+        "fp": 168,
+        "fn": 132,
+        "tp": 5468
+      }
+    },
+    "lucent_cnn": {
+      "n_samples": 6720,
+      "n_real": 1120,
+      "n_fake": 5600,
+      "accuracy": 0.7104,
+      "accuracy_pct": 71.04,
+      "auroc": 0.7835,
+      "pr_auc": 0.9426,
+      "macro_f1": 0.6277,
+      "weighted_f1": 0.7447,
+      "real_class_0": {
+        "precision": 0.3302,
+        "recall": 0.717,
+        "f1": 0.4521,
+        "support": 1120
+      },
+      "fake_class_1": {
+        "precision": 0.9261,
+        "recall": 0.7091,
+        "f1": 0.8032,
+        "support": 5600
+      },
+      "error_rates": {
+        "real_false_positive_rate": 0.283,
+        "fake_false_negative_rate": 0.2909
+      },
+      "confusion_matrix": {
+        "tn": 803,
+        "fp": 317,
+        "fn": 1629,
+        "tp": 3971
+      }
+    },
+    "agreement_rate_pct": {
+      "overall": 71.96,
+      "real_only": 72.23,
+      "fake_only": 71.91
+    },
+    "correlations": {
+      "pearson_r": 0.4307,
+      "spearman_rho": 0.4936
+    }
+  },
+  "video_level_results": {
+    "aggregation_formula": "0.6 * mean + 0.4 * p80(per_frame_fake_prob)",
+    "xception": {
+      "n_samples": 840,
+      "n_real": 140,
+      "n_fake": 700,
+      "accuracy": 0.9631,
+      "accuracy_pct": 96.31,
+      "auroc": 0.9946,
+      "pr_auc": 0.9989,
+      "macro_f1": 0.9297,
+      "weighted_f1": 0.962,
+      "real_class_0": {
+        "precision": 0.9504,
+        "recall": 0.8214,
+        "f1": 0.8812,
+        "support": 140
+      },
+      "fake_class_1": {
+        "precision": 0.9652,
+        "recall": 0.9914,
+        "f1": 0.9782,
+        "support": 700
+      },
+      "error_rates": {
+        "real_false_positive_rate": 0.1786,
+        "fake_false_negative_rate": 0.0086
+      },
+      "confusion_matrix": {
+        "tn": 115,
+        "fp": 25,
+        "fn": 6,
+        "tp": 694
+      }
+    },
+    "lucent_cnn": {
+      "n_samples": 840,
+      "n_real": 140,
+      "n_fake": 700,
+      "accuracy": 0.7893,
+      "accuracy_pct": 78.93,
+      "auroc": 0.8227,
+      "pr_auc": 0.9556,
+      "macro_f1": 0.6902,
+      "weighted_f1": 0.807,
+      "real_class_0": {
+        "precision": 0.4178,
+        "recall": 0.6714,
+        "f1": 0.5151,
+        "support": 140
+      },
+      "fake_class_1": {
+        "precision": 0.9252,
+        "recall": 0.8129,
+        "f1": 0.8654,
+        "support": 700
+      },
+      "error_rates": {
+        "real_false_positive_rate": 0.3286,
+        "fake_false_negative_rate": 0.1871
+      },
+      "confusion_matrix": {
+        "tn": 94,
+        "fp": 46,
+        "fn": 131,
+        "tp": 569
+      }
+    },
+    "agreement_rate_pct": {
+      "overall": 80.0,
+      "real_only": 70.71,
+      "fake_only": 81.86
+    },
+    "correlations": {
+      "pearson_r": 0.5119,
+      "spearman_rho": 0.5331
+    },
+    "per_manipulation_breakdown": {
+      "Deepfakes": {
+        "videos": 140,
+        "xcep_accuracy_pct": 99.29,
+        "cnn_accuracy_pct": 89.29,
+        "xcep_mean_prob": 0.9863,
+        "cnn_mean_prob": 0.7599
+      },
+      "Face2Face": {
+        "videos": 140,
+        "xcep_accuracy_pct": 100.0,
+        "cnn_accuracy_pct": 87.14,
+        "xcep_mean_prob": 0.9886,
+        "cnn_mean_prob": 0.7303
+      },
+      "FaceShifter": {
+        "videos": 140,
+        "xcep_accuracy_pct": 99.29,
+        "cnn_accuracy_pct": 85.71,
+        "xcep_mean_prob": 0.9813,
+        "cnn_mean_prob": 0.7219
+      },
+      "FaceSwap": {
+        "videos": 140,
+        "xcep_accuracy_pct": 99.29,
+        "cnn_accuracy_pct": 92.86,
+        "xcep_mean_prob": 0.9876,
+        "cnn_mean_prob": 0.7953
+      },
+      "NeuralTextures": {
+        "videos": 140,
+        "xcep_accuracy_pct": 97.86,
+        "cnn_accuracy_pct": 51.43,
+        "xcep_mean_prob": 0.9527,
+        "cnn_mean_prob": 0.5118
+      },
+      "original": {
+        "videos": 140,
+        "xcep_accuracy_pct": 82.14,
+        "cnn_accuracy_pct": 67.14,
+        "xcep_mean_prob": 0.2062,
+        "cnn_mean_prob": 0.3665
+      }
+    }
+  },
+  "error_quadrant_analysis": {
+    "quadrant_D_both_correct_count": 652,
+    "quadrant_B_xception_correct_cnn_wrong_count": 157,
+    "quadrant_A_cnn_correct_xception_wrong_count": 11,
+    "quadrant_C_both_wrong_count": 20,
+    "quadrant_A_samples": [
+      {
+        "video_id": "FaceSwap__871_814",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.278,
+        "cnn_prob": 0.8359
+      },
+      {
+        "video_id": "original__886",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.7499,
+        "cnn_prob": 0.4037
+      },
+      {
+        "video_id": "original__894",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.5432,
+        "cnn_prob": 0.3908
+      },
+      {
+        "video_id": "original__896",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.5096,
+        "cnn_prob": 0.3382
+      },
+      {
+        "video_id": "original__902",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.5276,
+        "cnn_prob": 0.0645
+      },
+      {
+        "video_id": "original__904",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.7401,
+        "cnn_prob": 0.1356
+      },
+      {
+        "video_id": "original__905",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.5384,
+        "cnn_prob": 0.4705
+      },
+      {
+        "video_id": "original__931",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.5964,
+        "cnn_prob": 0.4756
+      },
+      {
+        "video_id": "original__933",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.7594,
+        "cnn_prob": 0.4138
+      },
+      {
+        "video_id": "original__939",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.7387,
+        "cnn_prob": 0.2831
+      },
+      {
+        "video_id": "original__957",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.8511,
+        "cnn_prob": 0.109
+      }
+    ],
+    "quadrant_B_samples": [
+      {
+        "video_id": "Deepfakes__872_873",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.963,
+        "cnn_prob": 0.2947
+      },
+      {
+        "video_id": "Deepfakes__874_291",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4189
+      },
+      {
+        "video_id": "Deepfakes__878_866",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.2716
+      },
+      {
+        "video_id": "Deepfakes__911_910",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.1991
+      },
+      {
+        "video_id": "Deepfakes__914_899",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9998,
+        "cnn_prob": 0.3038
+      },
+      {
+        "video_id": "Deepfakes__935_733",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9998,
+        "cnn_prob": 0.4798
+      },
+      {
+        "video_id": "Deepfakes__940_941",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9984,
+        "cnn_prob": 0.4414
+      },
+      {
+        "video_id": "Deepfakes__955_078",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9661,
+        "cnn_prob": 0.1385
+      },
+      {
+        "video_id": "Deepfakes__961_069",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9982,
+        "cnn_prob": 0.4531
+      },
+      {
+        "video_id": "Deepfakes__974_953",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9997,
+        "cnn_prob": 0.2917
+      },
+      {
+        "video_id": "Deepfakes__985_981",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.1133
+      },
+      {
+        "video_id": "Deepfakes__988_966",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.1312
+      },
+      {
+        "video_id": "Deepfakes__994_986",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9966,
+        "cnn_prob": 0.4779
+      },
+      {
+        "video_id": "Deepfakes__995_233",
+        "manipulation": "Deepfakes",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9948,
+        "cnn_prob": 0.2294
+      },
+      {
+        "video_id": "Face2Face__874_291",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9966,
+        "cnn_prob": 0.3772
+      },
+      {
+        "video_id": "Face2Face__876_891",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9964,
+        "cnn_prob": 0.3465
+      },
+      {
+        "video_id": "Face2Face__878_866",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9979,
+        "cnn_prob": 0.0866
+      },
+      {
+        "video_id": "Face2Face__884_968",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.5102,
+        "cnn_prob": 0.0062
+      },
+      {
+        "video_id": "Face2Face__888_937",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.2226
+      },
+      {
+        "video_id": "Face2Face__899_914",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9999,
+        "cnn_prob": 0.422
+      },
+      {
+        "video_id": "Face2Face__906_847",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4038
+      },
+      {
+        "video_id": "Face2Face__910_911",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9895,
+        "cnn_prob": 0.2885
+      },
+      {
+        "video_id": "Face2Face__927_912",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9985,
+        "cnn_prob": 0.1008
+      },
+      {
+        "video_id": "Face2Face__928_160",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4305
+      },
+      {
+        "video_id": "Face2Face__942_943",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9474,
+        "cnn_prob": 0.484
+      },
+      {
+        "video_id": "Face2Face__962_929",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9397,
+        "cnn_prob": 0.0897
+      },
+      {
+        "video_id": "Face2Face__964_174",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.192
+      },
+      {
+        "video_id": "Face2Face__965_948",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.8886,
+        "cnn_prob": 0.3085
+      },
+      {
+        "video_id": "Face2Face__979_875",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9959,
+        "cnn_prob": 0.4213
+      },
+      {
+        "video_id": "Face2Face__987_938",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9999,
+        "cnn_prob": 0.1955
+      },
+      {
+        "video_id": "Face2Face__988_966",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9998,
+        "cnn_prob": 0.1332
+      },
+      {
+        "video_id": "Face2Face__994_986",
+        "manipulation": "Face2Face",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9989,
+        "cnn_prob": 0.3691
+      },
+      {
+        "video_id": "FaceShifter__861_858",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9984,
+        "cnn_prob": 0.498
+      },
+      {
+        "video_id": "FaceShifter__872_873",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9406,
+        "cnn_prob": 0.1469
+      },
+      {
+        "video_id": "FaceShifter__873_872",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.5785,
+        "cnn_prob": 0.2422
+      },
+      {
+        "video_id": "FaceShifter__878_866",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9997,
+        "cnn_prob": 0.0712
+      },
+      {
+        "video_id": "FaceShifter__882_952",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9688,
+        "cnn_prob": 0.1716
+      },
+      {
+        "video_id": "FaceShifter__888_937",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.3603
+      },
+      {
+        "video_id": "FaceShifter__894_848",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.3153
+      },
+      {
+        "video_id": "FaceShifter__896_128",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9463,
+        "cnn_prob": 0.4765
+      },
+      {
+        "video_id": "FaceShifter__902_901",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.3748
+      },
+      {
+        "video_id": "FaceShifter__911_910",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.8371,
+        "cnn_prob": 0.3122
+      },
+      {
+        "video_id": "FaceShifter__920_811",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.493
+      },
+      {
+        "video_id": "FaceShifter__924_917",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.999,
+        "cnn_prob": 0.4808
+      },
+      {
+        "video_id": "FaceShifter__942_943",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9992,
+        "cnn_prob": 0.1677
+      },
+      {
+        "video_id": "FaceShifter__943_942",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9995,
+        "cnn_prob": 0.2979
+      },
+      {
+        "video_id": "FaceShifter__952_882",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4734
+      },
+      {
+        "video_id": "FaceShifter__972_718",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.1062
+      },
+      {
+        "video_id": "FaceShifter__978_975",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4085
+      },
+      {
+        "video_id": "FaceShifter__988_966",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.2268
+      },
+      {
+        "video_id": "FaceShifter__995_233",
+        "manipulation": "FaceShifter",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9993,
+        "cnn_prob": 0.3354
+      },
+      {
+        "video_id": "FaceSwap__867_765",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.3923
+      },
+      {
+        "video_id": "FaceSwap__874_291",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9412,
+        "cnn_prob": 0.3994
+      },
+      {
+        "video_id": "FaceSwap__878_866",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9982,
+        "cnn_prob": 0.4921
+      },
+      {
+        "video_id": "FaceSwap__884_968",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9689,
+        "cnn_prob": 0.4473
+      },
+      {
+        "video_id": "FaceSwap__910_911",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9923,
+        "cnn_prob": 0.4218
+      },
+      {
+        "video_id": "FaceSwap__914_899",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9998,
+        "cnn_prob": 0.4919
+      },
+      {
+        "video_id": "FaceSwap__952_882",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4862
+      },
+      {
+        "video_id": "FaceSwap__961_069",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9758,
+        "cnn_prob": 0.166
+      },
+      {
+        "video_id": "FaceSwap__982_004",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4162
+      },
+      {
+        "video_id": "FaceSwap__995_233",
+        "manipulation": "FaceSwap",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9953,
+        "cnn_prob": 0.1796
+      },
+      {
+        "video_id": "NeuralTextures__860_905",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.922,
+        "cnn_prob": 0.2043
+      },
+      {
+        "video_id": "NeuralTextures__867_765",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.7997,
+        "cnn_prob": 0.2805
+      },
+      {
+        "video_id": "NeuralTextures__868_949",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9958,
+        "cnn_prob": 0.3616
+      },
+      {
+        "video_id": "NeuralTextures__870_001",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9997,
+        "cnn_prob": 0.4995
+      },
+      {
+        "video_id": "NeuralTextures__872_873",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.7746,
+        "cnn_prob": 0.3639
+      },
+      {
+        "video_id": "NeuralTextures__873_872",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.8972,
+        "cnn_prob": 0.3002
+      },
+      {
+        "video_id": "NeuralTextures__874_291",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9988,
+        "cnn_prob": 0.1063
+      },
+      {
+        "video_id": "NeuralTextures__875_979",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.177
+      },
+      {
+        "video_id": "NeuralTextures__876_891",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9994,
+        "cnn_prob": 0.3755
+      },
+      {
+        "video_id": "NeuralTextures__877_886",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9885,
+        "cnn_prob": 0.2888
+      },
+      {
+        "video_id": "NeuralTextures__878_866",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.7558,
+        "cnn_prob": 0.0433
+      },
+      {
+        "video_id": "NeuralTextures__879_963",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9989,
+        "cnn_prob": 0.2442
+      },
+      {
+        "video_id": "NeuralTextures__888_937",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9928,
+        "cnn_prob": 0.1784
+      },
+      {
+        "video_id": "NeuralTextures__890_837",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9852,
+        "cnn_prob": 0.2235
+      },
+      {
+        "video_id": "NeuralTextures__896_128",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9962,
+        "cnn_prob": 0.4957
+      },
+      {
+        "video_id": "NeuralTextures__898_922",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9316,
+        "cnn_prob": 0.4773
+      },
+      {
+        "video_id": "NeuralTextures__899_914",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9933,
+        "cnn_prob": 0.4062
+      },
+      {
+        "video_id": "NeuralTextures__902_901",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.2153
+      },
+      {
+        "video_id": "NeuralTextures__904_046",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.2957
+      },
+      {
+        "video_id": "NeuralTextures__905_860",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9567,
+        "cnn_prob": 0.4788
+      },
+      {
+        "video_id": "NeuralTextures__906_847",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9955,
+        "cnn_prob": 0.112
+      },
+      {
+        "video_id": "NeuralTextures__908_207",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9833,
+        "cnn_prob": 0.2662
+      },
+      {
+        "video_id": "NeuralTextures__910_911",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.3402
+      },
+      {
+        "video_id": "NeuralTextures__911_910",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9705,
+        "cnn_prob": 0.4084
+      },
+      {
+        "video_id": "NeuralTextures__914_899",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9776,
+        "cnn_prob": 0.2967
+      },
+      {
+        "video_id": "NeuralTextures__916_783",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9765,
+        "cnn_prob": 0.3845
+      },
+      {
+        "video_id": "NeuralTextures__917_924",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9914,
+        "cnn_prob": 0.3977
+      },
+      {
+        "video_id": "NeuralTextures__920_811",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.8773,
+        "cnn_prob": 0.4587
+      },
+      {
+        "video_id": "NeuralTextures__921_569",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9774,
+        "cnn_prob": 0.358
+      },
+      {
+        "video_id": "NeuralTextures__923_023",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.7614,
+        "cnn_prob": 0.1442
+      },
+      {
+        "video_id": "NeuralTextures__925_933",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9963,
+        "cnn_prob": 0.0586
+      },
+      {
+        "video_id": "NeuralTextures__927_912",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9997,
+        "cnn_prob": 0.0268
+      },
+      {
+        "video_id": "NeuralTextures__928_160",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.0355
+      },
+      {
+        "video_id": "NeuralTextures__932_384",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4679
+      },
+      {
+        "video_id": "NeuralTextures__933_925",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.47
+      },
+      {
+        "video_id": "NeuralTextures__934_918",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4205
+      },
+      {
+        "video_id": "NeuralTextures__935_733",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.4433
+      },
+      {
+        "video_id": "NeuralTextures__938_987",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.8662,
+        "cnn_prob": 0.4777
+      },
+      {
+        "video_id": "NeuralTextures__942_943",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.7786,
+        "cnn_prob": 0.1349
+      },
+      {
+        "video_id": "NeuralTextures__943_942",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.6337,
+        "cnn_prob": 0.1689
+      },
+      {
+        "video_id": "NeuralTextures__946_049",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9665,
+        "cnn_prob": 0.0433
+      },
+      {
+        "video_id": "NeuralTextures__947_951",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.998,
+        "cnn_prob": 0.2287
+      },
+      {
+        "video_id": "NeuralTextures__951_947",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9092,
+        "cnn_prob": 0.4844
+      },
+      {
+        "video_id": "NeuralTextures__954_976",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.92,
+        "cnn_prob": 0.2879
+      },
+      {
+        "video_id": "NeuralTextures__957_959",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9997,
+        "cnn_prob": 0.3199
+      },
+      {
+        "video_id": "NeuralTextures__959_957",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9998,
+        "cnn_prob": 0.0663
+      },
+      {
+        "video_id": "NeuralTextures__962_929",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9374,
+        "cnn_prob": 0.0745
+      },
+      {
+        "video_id": "NeuralTextures__963_879",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9999,
+        "cnn_prob": 0.2101
+      },
+      {
+        "video_id": "NeuralTextures__964_174",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.7937,
+        "cnn_prob": 0.1005
+      },
+      {
+        "video_id": "NeuralTextures__965_948",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9994,
+        "cnn_prob": 0.0614
+      },
+      {
+        "video_id": "NeuralTextures__966_988",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9965,
+        "cnn_prob": 0.3369
+      },
+      {
+        "video_id": "NeuralTextures__972_718",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.1094
+      },
+      {
+        "video_id": "NeuralTextures__973_970",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.995,
+        "cnn_prob": 0.3896
+      },
+      {
+        "video_id": "NeuralTextures__974_953",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9719,
+        "cnn_prob": 0.1184
+      },
+      {
+        "video_id": "NeuralTextures__975_978",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9545,
+        "cnn_prob": 0.0923
+      },
+      {
+        "video_id": "NeuralTextures__978_975",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.8588,
+        "cnn_prob": 0.0481
+      },
+      {
+        "video_id": "NeuralTextures__979_875",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9946,
+        "cnn_prob": 0.2508
+      },
+      {
+        "video_id": "NeuralTextures__981_985",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9997,
+        "cnn_prob": 0.2427
+      },
+      {
+        "video_id": "NeuralTextures__982_004",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9965,
+        "cnn_prob": 0.247
+      },
+      {
+        "video_id": "NeuralTextures__987_938",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9966,
+        "cnn_prob": 0.105
+      },
+      {
+        "video_id": "NeuralTextures__988_966",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9914,
+        "cnn_prob": 0.0125
+      },
+      {
+        "video_id": "NeuralTextures__993_989",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.8934,
+        "cnn_prob": 0.4242
+      },
+      {
+        "video_id": "NeuralTextures__994_986",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 1.0,
+        "cnn_prob": 0.3912
+      },
+      {
+        "video_id": "NeuralTextures__996_056",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9964,
+        "cnn_prob": 0.4195
+      },
+      {
+        "video_id": "NeuralTextures__997_040",
+        "manipulation": "NeuralTextures",
+        "ground_truth": "FAKE",
+        "xcep_prob": 0.9849,
+        "cnn_prob": 0.1749
+      },
+      {
+        "video_id": "original__862",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0083,
+        "cnn_prob": 0.5499
+      },
+      {
+        "video_id": "original__864",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.035,
+        "cnn_prob": 0.9569
+      },
+      {
+        "video_id": "original__865",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.4733,
+        "cnn_prob": 0.5779
+      },
+      {
+        "video_id": "original__870",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0143,
+        "cnn_prob": 0.5216
+      },
+      {
+        "video_id": "original__871",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0052,
+        "cnn_prob": 0.6334
+      },
+      {
+        "video_id": "original__881",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.2713,
+        "cnn_prob": 0.8682
+      },
+      {
+        "video_id": "original__883",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0949,
+        "cnn_prob": 0.6999
+      },
+      {
+        "video_id": "original__887",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0253,
+        "cnn_prob": 0.9136
+      },
+      {
+        "video_id": "original__892",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.011,
+        "cnn_prob": 0.7628
+      },
+      {
+        "video_id": "original__893",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.01,
+        "cnn_prob": 0.8007
+      },
+      {
+        "video_id": "original__895",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0254,
+        "cnn_prob": 0.53
+      },
+      {
+        "video_id": "original__901",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.1226,
+        "cnn_prob": 0.9109
+      },
+      {
+        "video_id": "original__918",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.2595,
+        "cnn_prob": 0.7685
+      },
+      {
+        "video_id": "original__919",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.2121,
+        "cnn_prob": 0.6706
+      },
+      {
+        "video_id": "original__922",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.4278,
+        "cnn_prob": 0.7271
+      },
+      {
+        "video_id": "original__926",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0138,
+        "cnn_prob": 0.6942
+      },
+      {
+        "video_id": "original__929",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0321,
+        "cnn_prob": 0.659
+      },
+      {
+        "video_id": "original__932",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.1202,
+        "cnn_prob": 0.543
+      },
+      {
+        "video_id": "original__937",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.1084,
+        "cnn_prob": 0.503
+      },
+      {
+        "video_id": "original__941",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.1279,
+        "cnn_prob": 0.5509
+      },
+      {
+        "video_id": "original__944",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0582,
+        "cnn_prob": 0.58
+      },
+      {
+        "video_id": "original__948",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.1288,
+        "cnn_prob": 0.5011
+      },
+      {
+        "video_id": "original__950",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0821,
+        "cnn_prob": 0.6352
+      },
+      {
+        "video_id": "original__955",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0086,
+        "cnn_prob": 0.5174
+      },
+      {
+        "video_id": "original__958",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.2529,
+        "cnn_prob": 0.6329
+      },
+      {
+        "video_id": "original__967",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0029,
+        "cnn_prob": 0.6614
+      },
+      {
+        "video_id": "original__977",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.019,
+        "cnn_prob": 0.7988
+      },
+      {
+        "video_id": "original__984",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0317,
+        "cnn_prob": 0.6443
+      },
+      {
+        "video_id": "original__990",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.1061,
+        "cnn_prob": 0.6412
+      },
+      {
+        "video_id": "original__991",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.4765,
+        "cnn_prob": 0.5656
+      },
+      {
+        "video_id": "original__998",
+        "manipulation": "original",
+        "ground_truth": "REAL",
+        "xcep_prob": 0.0143,
+        "cnn_prob": 0.5802
+      }
+    ]
+  },
+  "complementarity_assessment": {
+    "conclusion": "Some evidence of complementarity",
+    "fusion_weights_modified": false,
+    "thresholds_tuned_using_test_set": false,
+    "models_retrained": false
+  }
+}

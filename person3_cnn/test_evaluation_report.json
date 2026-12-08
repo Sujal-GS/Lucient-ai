@@ -1,0 +1,67 @@
+{
+  "evaluation_timestamp": "2026-09-12T21:27:51Z",
+  "checkpoint_evaluated": "C:\\CORE\\Hack\\PES\\LUCIENT_AI\\person3_cnn\\models\\best_lucent_cnn.pt",
+  "checkpoint_epoch": 11,
+  "validation_macro_f1_at_checkpoint": 0.6988,
+  "validation_auroc_at_checkpoint": 0.8181,
+  "model_architecture": "LucentCNN",
+  "model_parameter_count": 4891394,
+  "test_dataset_path": "C:\\CORE\\Hack\\PES\\LUCIENT_AI\\Lucent-main [backend]\\Lucent-main\\backend\\data\\processed_ffpp_corrected",
+  "test_manifest_file": "C:\\CORE\\Hack\\PES\\LUCIENT_AI\\Lucent-main [backend]\\Lucent-main\\backend\\data\\processed_ffpp_corrected\\manifest_test.csv",
+  "test_sample_count": 6720,
+  "class_counts": {
+    "real": 1120,
+    "fake": 5600,
+    "ratio_fake_to_real": 5.0
+  },
+  "dataset_integrity": {
+    "train_test_sample_overlap": 0,
+    "val_test_sample_overlap": 0,
+    "train_val_sample_overlap": 0,
+    "train_test_video_overlap": 0,
+    "val_test_video_overlap": 0,
+    "identity_leakage": false,
+    "zero_leakage_verified": true
+  },
+  "frame_level_metrics": {
+    "test_loss": 0.3935,
+    "accuracy": 0.821,
+    "accuracy_percentage": 82.1,
+    "macro_f1": 0.7109,
+    "weighted_f1": 0.8298,
+    "auroc": 0.8327,
+    "real_class_0": {
+      "precision": 0.4714,
+      "recall": 0.6116,
+      "f1_score": 0.5325,
+      "support": 1120
+    },
+    "fake_class_1": {
+      "precision": 0.9174,
+      "recall": 0.8629,
+      "f1_score": 0.8893,
+      "support": 5600
+    },
+    "confusion_matrix": {
+      "true_negatives_real_as_real": 685,
+      "false_positives_real_as_fake": 435,
+      "false_negatives_fake_as_real": 768,
+      "true_positives_fake_as_fake": 4832
+    }
+  },
+  "video_level_metrics": {
+    "total_videos": 840,
+    "accuracy": 0.8524,
+    "accuracy_percentage": 85.24,
+    "macro_f1": 0.7457,
+    "real_f1": 0.5811,
+    "fake_f1": 0.9104,
+    "auroc": 0.8727,
+    "confusion_matrix": {
+      "true_negatives": 86,
+      "false_positives": 54,
+      "false_negatives": 70,
+      "true_positives": 630
+    }
+  }
+}

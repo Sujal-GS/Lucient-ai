@@ -1,0 +1,31 @@
+
+=== Ablation configurations applied (frozen, validation-fit) to held-out test set (n=500) ===
+visual_only               F1=0.9015  AUROC=0.9887  Prec=0.8289  Rec=0.9880  (thr=52.5, n=500)
+visual_fft                F1=0.8998  AUROC=0.9845  Prec=0.8261  Rec=0.9880  (thr=51.5, n=500)
+visual_fft_provenance     F1=0.8998  AUROC=0.9845  Prec=0.8261  Rec=0.9880  (thr=51.5, n=500)
+{
+  "visual_only": {
+    "auroc": 0.9887360000000001,
+    "f1": 0.9014598540145985,
+    "precision": 0.8288590604026845,
+    "recall": 0.988,
+    "threshold_0_100_used": 52.5,
+    "n": 500
+  },
+  "visual_fft": {
+    "auroc": 0.984528,
+    "f1": 0.8998178506375227,
+    "precision": 0.8260869565217391,
+    "recall": 0.988,
+    "threshold_0_100_used": 51.5,
+    "n": 500
+  },
+  "visual_fft_provenance": {
+    "auroc": 0.984528,
+    "f1": 0.8998178506375227,
+    "precision": 0.8260869565217391,
+    "recall": 0.988,
+    "threshold_0_100_used": 51.5,
+    "n": 500
+  }
+}

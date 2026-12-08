@@ -1,0 +1,671 @@
+{
+  "dataset": {
+    "source": "data/processed_ffpp_corrected/manifest_test_balanced500.csv",
+    "n_samples": 500,
+    "n_real": 250,
+    "n_fake": 250
+  },
+  "config": {
+    "visual_model_id": "C:\\CORE\\Hack\\PES\\LUCIENT_AI\\Lucent-main [backend]\\Lucent-main\\backend\\models\\xception_ffpp_corrected",
+    "baseline_model_id": "C:\\CORE\\Hack\\PES\\LUCIENT_AI\\Lucent-main [backend]\\Lucent-main\\backend\\models\\xception_ffpp_corrected",
+    "fusion_relative_contribution": {
+      "visual": 0.998,
+      "fft": 0.002,
+      "provenance": 0.0
+    },
+    "lucent_classify_threshold": 0.515,
+    "baseline_classify_threshold": 0.375,
+    "classify_threshold": 0.515,
+    "conditions": [
+      "clean",
+      "compression",
+      "resize",
+      "noise"
+    ]
+  },
+  "results": {
+    "clean": {
+      "lucent": {
+        "n": 500,
+        "threshold": 0.515,
+        "precision": 0.8261,
+        "recall": 0.988,
+        "f1": 0.8998,
+        "auroc": 0.9845,
+        "accuracy": 0.89,
+        "confusion": {
+          "tn": 198,
+          "fp": 52,
+          "fn": 3,
+          "tp": 247
+        }
+      },
+      "baseline": {
+        "n": 500,
+        "threshold": 0.375,
+        "precision": 0.8179,
+        "recall": 0.988,
+        "f1": 0.8949,
+        "auroc": 0.9887,
+        "accuracy": 0.884,
+        "confusion": {
+          "tn": 195,
+          "fp": 55,
+          "fn": 3,
+          "tp": 247
+        }
+      }
+    },
+    "compression": {
+      "lucent": {
+        "n": 500,
+        "threshold": 0.515,
+        "precision": 0.8087,
+        "recall": 0.964,
+        "f1": 0.8796,
+        "auroc": 0.9611,
+        "accuracy": 0.868,
+        "confusion": {
+          "tn": 193,
+          "fp": 57,
+          "fn": 9,
+          "tp": 241
+        }
+      },
+      "baseline": {
+        "n": 500,
+        "threshold": 0.375,
+        "precision": 0.8033,
+        "recall": 0.964,
+        "f1": 0.8764,
+        "auroc": 0.9642,
+        "accuracy": 0.864,
+        "confusion": {
+          "tn": 191,
+          "fp": 59,
+          "fn": 9,
+          "tp": 241
+        }
+      }
+    },
+    "resize": {
+      "lucent": {
+        "n": 500,
+        "threshold": 0.515,
+        "precision": 0.6712,
+        "recall": 0.996,
+        "f1": 0.8019,
+        "auroc": 0.8947,
+        "accuracy": 0.754,
+        "confusion": {
+          "tn": 128,
+          "fp": 122,
+          "fn": 1,
+          "tp": 249
+        }
+      },
+      "baseline": {
+        "n": 500,
+        "threshold": 0.375,
+        "precision": 0.6658,
+        "recall": 0.996,
+        "f1": 0.7981,
+        "auroc": 0.9582,
+        "accuracy": 0.748,
+        "confusion": {
+          "tn": 125,
+          "fp": 125,
+          "fn": 1,
+          "tp": 249
+        }
+      }
+    },
+    "noise": {
+      "lucent": {
+        "n": 500,
+        "threshold": 0.515,
+        "precision": 0.7562,
+        "recall": 0.968,
+        "f1": 0.8491,
+        "auroc": 0.9542,
+        "accuracy": 0.828,
+        "confusion": {
+          "tn": 172,
+          "fp": 78,
+          "fn": 8,
+          "tp": 242
+        }
+      },
+      "baseline": {
+        "n": 500,
+        "threshold": 0.375,
+        "precision": 0.7409,
+        "recall": 0.972,
+        "f1": 0.8408,
+        "auroc": 0.9628,
+        "accuracy": 0.816,
+        "confusion": {
+          "tn": 165,
+          "fp": 85,
+          "fn": 7,
+          "tp": 243
+        }
+      }
+    }
+  },
+  "robustness": {
+    "lucent": {
+      "compression": {
+        "f1_delta": -0.0202,
+        "auroc_delta": -0.0234
+      },
+      "resize": {
+        "f1_delta": -0.0979,
+        "auroc_delta": -0.0898
+      },
+      "noise": {
+        "f1_delta": -0.0507,
+        "auroc_delta": -0.0303
+      }
+    },
+    "baseline": {
+      "compression": {
+        "f1_delta": -0.0185,
+        "auroc_delta": -0.0245
+      },
+      "resize": {
+        "f1_delta": -0.0968,
+        "auroc_delta": -0.0305
+      },
+      "noise": {
+        "f1_delta": -0.0541,
+        "auroc_delta": -0.0259
+      }
+    }
+  },
+  "prediction_errors": {
+    "lucent": 0,
+    "baseline": 0
+  },
+  "duration_seconds": 66.2,
+  "dataset_status": "CORRECTED -- superseded reports/OLD_DATASET_benchmark_results.json (invalid, corrupted dataset)",
+  "methodology": {
+    "dataset": {
+      "source": "FaceForensics++ C23, identity-safe split by source id (train 000-719, val 720-859, test 860-999). Split preserved unchanged from the original design.",
+      "bug_found_and_fixed": "CONFIRMED DATA BUG (training/preprocess_ffpp.py, process_single_video), now FIXED: output crop filenames were built from the video stem only ('{stem}_f{idx}.jpg') and written to one shared per-split 'fake' folder for all 5 manipulation methods. Because FaceForensics++ manipulated videos reuse the SAME filename across manipulation-type folders (e.g. '000_003.mp4' exists under Deepfakes/, Face2Face/, FaceSwap/, NeuralTextures/, FaceShifter/), each manipulation type's crops silently overwrote the previous one on disk -- verified: the old dataset had 5x more manifest rows than physical files (test: 5600 rows vs 1120 files). FIX: output_stem() now prefixes every crop with its manipulation type ('Deepfakes__000_003_f00.jpg'), guaranteeing uniqueness, and validate_no_collisions() runs a pre-flight check (predicting every output path before touching disk) plus a fail-loud RuntimeError if any write would still overwrite an existing file. The corrected dataset was re-extracted from the original 6,000 source videos and verified (see integrity_reports below) to have a 1.0 manifest-row-to-physical-file ratio and all 5 manipulation types physically and equally represented in every split.",
+      "second_bug_found_and_fixed": "A SECOND bug was introduced by the above fix and caught before it could bias any reported number: embedding manipulation-type names into crop filenames means two of the five type names literally match lucent/provenance.py's suspicious-filename-token list ('Deepfakes' contains 'deepfake', 'FaceSwap' contains 'swap'), which would leak the ground-truth label into the provenance score for those two classes if provenance analyzed the crop filename directly (confirmed empirically: those two types scored a flat 82.0 vs. 54.0 for everything else). FIX: training/extract_signals.py now looks up each crop's ORIGINAL source video (via all_manifest.csv's video_path column) and analyzes the original video's filename and real technical metadata (fps/resolution/codec/duration via lucent/frames.py probe_video) instead of the internal crop bookkeeping filename -- matching the recommended product architecture where provenance inspects original media before normalization. After this fix, provenance is a flat, honest, uninformative 30.0 (baseline/no-indicators) for every sample, in every manipulation category, on both validation and test.",
+      "frame_vs_video_level": "All calibration, ablation, and benchmark numbers are FRAME-level (independent face-crop images), not video-level. lucent/pipeline.py already aggregates per-frame scores when processing a real video (mean/percentile blend in visual_ai.py and fft_analysis.py), so video-level use is supported structurally, but no video-level metric is reported here.",
+      "class_imbalance_note": "manifest_val.csv/manifest_test.csv are ~83% fake / 17% real by construction (5 manipulation types per real video). F1 at a fixed threshold is inflated on this base rate -- e.g. always predicting 'fake' yields precision=0.833, recall=1.0, F1=0.909 -- which is why Provenance scores 'F1~0.91' despite AUROC of exactly 0.50 (chance). AUROC is the honest per-signal comparison metric. The final held-out benchmark below uses a class-balanced 500-sample subset (250/250) specifically to avoid this distortion.",
+      "old_vs_new_checkpoint": "The OLD Xception checkpoint (models/xception_ffpp/) was trained on the corrupted dataset and reported val F1=0.9915/AUROC=0.9973 -- these numbers are INVALID as a measure of true generalization, because ~4/5 of the intended fake manipulation diversity never physically existed during that training run (effectively one manipulation variant, oversampled, per source pair). The NEW checkpoint (models/xception_ffpp_corrected/) was trained from scratch on the corrected, fully diverse dataset and achieves a lower but honest val F1=0.9652/AUROC=0.9751 (best epoch 4/5). The lower number reflects a harder, more representative task, not a regression."
+    },
+    "integrity_reports": {
+      "old_corrupted_dataset": {
+        "processed_dir": "data\\processed_ffpp",
+        "splits": {
+          "train": {
+            "manifest_real_rows": 5760,
+            "manifest_fake_rows": 28800,
+            "physical_real_files": 5760,
+            "physical_fake_files": 5760,
+            "duplicate_manifest_paths": 23040,
+            "missing_files_referenced_by_manifest": 0,
+            "missing_files_sample": [],
+            "unexpected_files_on_disk": 0,
+            "row_to_file_ratio_fake": 5.0,
+            "row_to_file_ratio_real": 1.0,
+            "manipulation_unique_files": {
+              "Deepfakes": 5760,
+              "Face2Face": 5760,
+              "FaceShifter": 5760,
+              "FaceSwap": 5760,
+              "NeuralTextures": 5760,
+              "original": 5760
+            },
+            "manipulation_manifest_rows": {
+              "Deepfakes": 5760,
+              "Face2Face": 5760,
+              "FaceShifter": 5760,
+              "FaceSwap": 5760,
+              "NeuralTextures": 5760,
+              "original": 5760
+            },
+            "manipulation_types_present": [
+              "Deepfakes",
+              "Face2Face",
+              "FaceShifter",
+              "FaceSwap",
+              "NeuralTextures",
+              "original"
+            ],
+            "unique_source_ids": 720
+          },
+          "val": {
+            "manifest_real_rows": 1120,
+            "manifest_fake_rows": 5600,
+            "physical_real_files": 1120,
+            "physical_fake_files": 1120,
+            "duplicate_manifest_paths": 4480,
+            "missing_files_referenced_by_manifest": 0,
+            "missing_files_sample": [],
+            "unexpected_files_on_disk": 0,
+            "row_to_file_ratio_fake": 5.0,
+            "row_to_file_ratio_real": 1.0,
+            "manipulation_unique_files": {
+              "Deepfakes": 1120,
+              "Face2Face": 1120,
+              "FaceShifter": 1120,
+              "FaceSwap": 1120,
+              "NeuralTextures": 1120,
+              "original": 1120
+            },
+            "manipulation_manifest_rows": {
+              "Deepfakes": 1120,
+              "Face2Face": 1120,
+              "FaceShifter": 1120,
+              "FaceSwap": 1120,
+              "NeuralTextures": 1120,
+              "original": 1120
+            },
+            "manipulation_types_present": [
+              "Deepfakes",
+              "Face2Face",
+              "FaceShifter",
+              "FaceSwap",
+              "NeuralTextures",
+              "original"
+            ],
+            "unique_source_ids": 140
+          },
+          "test": {
+            "manifest_real_rows": 1120,
+            "manifest_fake_rows": 5600,
+            "physical_real_files": 1120,
+            "physical_fake_files": 1120,
+            "duplicate_manifest_paths": 4480,
+            "missing_files_referenced_by_manifest": 0,
+            "missing_files_sample": [],
+            "unexpected_files_on_disk": 0,
+            "row_to_file_ratio_fake": 5.0,
+            "row_to_file_ratio_real": 1.0,
+            "manipulation_unique_files": {
+              "Deepfakes": 1120,
+              "Face2Face": 1120,
+              "FaceShifter": 1120,
+              "FaceSwap": 1120,
+              "NeuralTextures": 1120,
+              "original": 1120
+            },
+            "manipulation_manifest_rows": {
+              "Deepfakes": 1120,
+              "Face2Face": 1120,
+              "FaceShifter": 1120,
+              "FaceSwap": 1120,
+              "NeuralTextures": 1120,
+              "original": 1120
+            },
+            "manipulation_types_present": [
+              "Deepfakes",
+              "Face2Face",
+              "FaceShifter",
+              "FaceSwap",
+              "NeuralTextures",
+              "original"
+            ],
+            "unique_source_ids": 140
+          }
+        },
+        "identity_leakage_source_ids": []
+      },
+      "new_corrected_dataset": {
+        "processed_dir": "data\\processed_ffpp_corrected",
+        "splits": {
+          "train": {
+            "manifest_real_rows": 5760,
+            "manifest_fake_rows": 28800,
+            "physical_real_files": 5760,
+            "physical_fake_files": 28800,
+            "duplicate_manifest_paths": 0,
+            "missing_files_referenced_by_manifest": 0,
+            "missing_files_sample": [],
+            "unexpected_files_on_disk": 0,
+            "row_to_file_ratio_fake": 1.0,
+            "row_to_file_ratio_real": 1.0,
+            "manipulation_unique_files": {
+              "Deepfakes": 5760,
+              "Face2Face": 5760,
+              "FaceShifter": 5760,
+              "FaceSwap": 5760,
+              "NeuralTextures": 5760,
+              "original": 5760
+            },
+            "manipulation_manifest_rows": {
+              "Deepfakes": 5760,
+              "Face2Face": 5760,
+              "FaceShifter": 5760,
+              "FaceSwap": 5760,
+              "NeuralTextures": 5760,
+              "original": 5760
+            },
+            "manipulation_types_present": [
+              "Deepfakes",
+              "Face2Face",
+              "FaceShifter",
+              "FaceSwap",
+              "NeuralTextures",
+              "original"
+            ],
+            "unique_source_ids": 720
+          },
+          "val": {
+            "manifest_real_rows": 1120,
+            "manifest_fake_rows": 5600,
+            "physical_real_files": 1120,
+            "physical_fake_files": 5600,
+            "duplicate_manifest_paths": 0,
+            "missing_files_referenced_by_manifest": 0,
+            "missing_files_sample": [],
+            "unexpected_files_on_disk": 0,
+            "row_to_file_ratio_fake": 1.0,
+            "row_to_file_ratio_real": 1.0,
+            "manipulation_unique_files": {
+              "Deepfakes": 1120,
+              "Face2Face": 1120,
+              "FaceShifter": 1120,
+              "FaceSwap": 1120,
+              "NeuralTextures": 1120,
+              "original": 1120
+            },
+            "manipulation_manifest_rows": {
+              "Deepfakes": 1120,
+              "Face2Face": 1120,
+              "FaceShifter": 1120,
+              "FaceSwap": 1120,
+              "NeuralTextures": 1120,
+              "original": 1120
+            },
+            "manipulation_types_present": [
+              "Deepfakes",
+              "Face2Face",
+              "FaceShifter",
+              "FaceSwap",
+              "NeuralTextures",
+              "original"
+            ],
+            "unique_source_ids": 140
+          },
+          "test": {
+            "manifest_real_rows": 1120,
+            "manifest_fake_rows": 5600,
+            "physical_real_files": 1120,
+            "physical_fake_files": 5600,
+            "duplicate_manifest_paths": 0,
+            "missing_files_referenced_by_manifest": 0,
+            "missing_files_sample": [],
+            "unexpected_files_on_disk": 0,
+            "row_to_file_ratio_fake": 1.0,
+            "row_to_file_ratio_real": 1.0,
+            "manipulation_unique_files": {
+              "Deepfakes": 1120,
+              "Face2Face": 1120,
+              "FaceShifter": 1120,
+              "FaceSwap": 1120,
+              "NeuralTextures": 1120,
+              "original": 1120
+            },
+            "manipulation_manifest_rows": {
+              "Deepfakes": 1120,
+              "Face2Face": 1120,
+              "FaceShifter": 1120,
+              "FaceSwap": 1120,
+              "NeuralTextures": 1120,
+              "original": 1120
+            },
+            "manipulation_types_present": [
+              "Deepfakes",
+              "Face2Face",
+              "FaceShifter",
+              "FaceSwap",
+              "NeuralTextures",
+              "original"
+            ],
+            "unique_source_ids": 140
+          }
+        },
+        "identity_leakage_source_ids": []
+      }
+    },
+    "calibration_on_validation_set": {
+      "n_samples": 6720,
+      "distributions": {
+        "visual_score": {
+          "min": 0.0110623404907528,
+          "max": 100.0,
+          "mean": 83.09288947260613,
+          "median": 99.99074339866638,
+          "std": 34.736829297619515,
+          "percentiles": {
+            "5": 0.38705940009094775,
+            "25": 97.19519615173338,
+            "50": 99.99074339866638,
+            "75": 99.99982118606567,
+            "95": 100.0
+          }
+        },
+        "fft_score": {
+          "min": 35.8,
+          "max": 74.2,
+          "mean": 46.86839285714285,
+          "median": 46.4,
+          "std": 3.9460827970154604,
+          "percentiles": {
+            "5": 41.3,
+            "25": 44.2,
+            "50": 46.4,
+            "75": 49.1,
+            "95": 53.6
+          }
+        },
+        "provenance_score": {
+          "min": 30.0,
+          "max": 30.0,
+          "mean": 30.0,
+          "median": 30.0,
+          "std": 0.0,
+          "percentiles": {
+            "5": 30.0,
+            "25": 30.0,
+            "50": 30.0,
+            "75": 30.0,
+            "95": 30.0
+          }
+        }
+      },
+      "independent_signal_metrics": {
+        "visual_score": {
+          "auroc": 0.9749829400510204,
+          "threshold": 37.5,
+          "f1": 0.9661483784984451,
+          "precision": 0.9614500442086649,
+          "recall": 0.9708928571428571
+        },
+        "fft_score": {
+          "auroc": 0.6053645567602041,
+          "threshold": 0.0,
+          "f1": 0.9090909090909091,
+          "precision": 0.8333333333333334,
+          "recall": 1.0
+        },
+        "provenance_score": {
+          "auroc": 0.5,
+          "threshold": 0.0,
+          "f1": 0.9090909090909091,
+          "precision": 0.8333333333333334,
+          "recall": 1.0
+        }
+      },
+      "ablation": {
+        "visual_only": {
+          "features": [
+            "visual_score"
+          ],
+          "auroc": 0.9749829400510204,
+          "f1": 0.9662041977943793,
+          "precision": 0.96243798724309,
+          "recall": 0.97,
+          "relative_contribution": {
+            "visual_score": 1.0
+          },
+          "frozen_model": {
+            "feature_cols": [
+              "visual_score"
+            ],
+            "scaler_mean": [
+              83.09288947260613
+            ],
+            "scaler_scale": [
+              34.736829297619515
+            ],
+            "coef": [
+              2.0644383460052245
+            ],
+            "intercept": 2.653077651734722,
+            "threshold_0_100": 52.5
+          }
+        },
+        "visual_fft": {
+          "features": [
+            "visual_score",
+            "fft_score"
+          ],
+          "auroc": 0.9696154336734695,
+          "f1": 0.9662102080739818,
+          "precision": 0.9622741764080766,
+          "recall": 0.9701785714285714,
+          "relative_contribution": {
+            "visual_score": 0.9977966815372584,
+            "fft_score": 0.0022033184627416377
+          },
+          "frozen_model": {
+            "feature_cols": [
+              "visual_score",
+              "fft_score"
+            ],
+            "scaler_mean": [
+              83.09288947260613,
+              46.86839285714285
+            ],
+            "scaler_scale": [
+              34.736829297619515,
+              3.9460827970154604
+            ],
+            "coef": [
+              2.071957715130123,
+              -0.04027542087595475
+            ],
+            "intercept": 2.6554200584966385,
+            "threshold_0_100": 51.5
+          }
+        },
+        "visual_fft_provenance": {
+          "features": [
+            "visual_score",
+            "fft_score",
+            "provenance_score"
+          ],
+          "auroc": 0.9696154336734695,
+          "f1": 0.9662102080739818,
+          "precision": 0.9622741764080766,
+          "recall": 0.9701785714285714,
+          "relative_contribution": {
+            "visual_score": 0.9977966815372584,
+            "fft_score": 0.0022033184627416377,
+            "provenance_score": 0.0
+          },
+          "frozen_model": {
+            "feature_cols": [
+              "visual_score",
+              "fft_score",
+              "provenance_score"
+            ],
+            "scaler_mean": [
+              83.09288947260613,
+              46.86839285714285,
+              30.0
+            ],
+            "scaler_scale": [
+              34.736829297619515,
+              3.9460827970154604,
+              1.0
+            ],
+            "coef": [
+              2.071957715130123,
+              -0.04027542087595475,
+              0.0
+            ],
+            "intercept": 2.6554200584966385,
+            "threshold_0_100": 51.5
+          }
+        }
+      },
+      "fusion_model": {
+        "feature_cols": [
+          "visual_score",
+          "fft_score",
+          "provenance_score"
+        ],
+        "scaler_mean": [
+          83.09288947260613,
+          46.86839285714285,
+          30.0
+        ],
+        "scaler_scale": [
+          34.736829297619515,
+          3.9460827970154604,
+          1.0
+        ],
+        "coef": [
+          2.071957715130123,
+          -0.04027542087595475,
+          0.0
+        ],
+        "intercept": 2.6554200584966385,
+        "auroc": 0.9696154336734695,
+        "threshold_0_100": 51.5,
+        "f1": 0.9662102080739818,
+        "precision": 0.9622741764080766,
+        "recall": 0.9701785714285714,
+        "relative_contribution": {
+          "visual_score": 0.9977966815372584,
+          "fft_score": 0.0022033184627416377,
+          "provenance_score": 0.0
+        }
+      }
+    },
+    "ablation_on_held_out_test_set_frozen_from_validation": {
+      "visual_only": {
+        "auroc": 0.9887360000000001,
+        "f1": 0.9014598540145985,
+        "precision": 0.8288590604026845,
+        "recall": 0.988,
+        "threshold_0_100_used": 52.5,
+        "n": 500
+      },
+      "visual_fft": {
+        "auroc": 0.984528,
+        "f1": 0.8998178506375227,
+        "precision": 0.8260869565217391,
+        "recall": 0.988,
+        "threshold_0_100_used": 51.5,
+        "n": 500
+      },
+      "visual_fft_provenance": {
+        "auroc": 0.984528,
+        "f1": 0.8998178506375227,
+        "precision": 0.8260869565217391,
+        "recall": 0.988,
+        "threshold_0_100_used": 51.5,
+        "n": 500
+      }
+    }
+  }
+}
